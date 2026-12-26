@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>声援行动 • AECS 虚拟调音工作站 4.0</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>声援行动 • AECS 虚拟调音工作站 4.1</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{color-scheme:dark;--mint:#56f4c6;--orange:#ffc46b;--muted:#aec2d7;--line:#2a4159;--panel:#122438;--red:#ff917c}
@@ -46,7 +46,7 @@ main{grid-template-columns:minmax(0,1.74fr) minmax(317px,1fr);gap:13px}section,a
 #teacher{position:sticky;top:9px}#courseHead{align-items:center}#facts{margin-bottom:10px}
 @media(max-width:790px){#teacher{position:static}#rackparams .control small{font-size:12px}#teacher .row{gap:5px}}
 </style><div class=wrap>
-<header><div class="logo row"><svg viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="11" fill="#56f4c6"/><path d="M7 20H12L16 10L21 30L25 15L28 20H33" fill="none" stroke="#123049" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>AECS 调音工作站 <small>04 / OFFLINE</small></div><div class=row><button id=library>19章教材</button><button id=historyBtn>工程日志</button><button id=aboutBtn aria-label="设置和来源">设置</button></div></header>
+<header><div class="logo row"><svg viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="11" fill="#56f4c6"/><path d="M7 20H12L16 10L21 30L25 15L28 20H33" fill="none" stroke="#123049" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>AECS 调音工作站 <small>04.1 / OFFLINE</small></div><div class=row><button id=library>19章教材</button><button id=historyBtn>工程日志</button><button id=aboutBtn aria-label="设置和来源">设置</button></div></header>
 <div id=work><div id=rack><small>调音场景　/　TX</small><nav id=map aria-label="信号模块"></nav><small class=subgroup>通话方向与测点</small>
 <button class=tool onclick="enter(0,0)">TX / RX 信号链</button><button class=tool onclick="enter(0,1)">基础测试音</button><button class=tool onclick="readBook(16)">时延与时钟漂移</button><button class=tool onclick="readBook(17)">ACQUA 与 QACT</button>
 <small class=subgroup>进阶练习</small><button class=tool id=challengeBtn onclick="mode(6)">可选游戏挑战</button><button class=tool onclick="mode(3)">跟随练习</button>
@@ -59,7 +59,7 @@ main{grid-template-columns:minmax(0,1.74fr) minmax(317px,1fr);gap:13px}section,a
 <section id=facts hidden></section>
 </div>
 <dialog id=starter><h2>从这里开始</h2></dialog><dialog id=toc><div class=between><h2>图解教材 · 19 章</h2><button onclick="$('toc').close()">返回工作台</button></div><p>绿色边框是本课相关章节。点标题读原文，或在章末进入相应课堂。</p><div id=sections></div></dialog><dialog id=journal><div class=between><h2>工程日志</h2><button onclick="$('journal').close()">返回工作台</button></div><p id=summary></p><input type=text id=note placeholder="写下听感与修改原因"><div class=row style="margin:14px 0"><button id=save>记录测量</button><button id=report>导出报告 TXT</button><button id=wav>导出当前 TX WAV</button></div><pre id=memo></pre></dialog>
-<dialog id=about><div class=between><h2>AECS 虚拟调音工作站 · 4.0</h2><button onclick="$('about').close()">关闭</button></div>
+<dialog id=about><div class=between><h2>AECS 虚拟调音工作站 · 4.1</h2><button onclick="$('about').close()">关闭</button></div>
 <h3>打开即调</h3>点左侧任一场景，在图下拖动参数。点参数名旁的 ⓘ 查看原理与独立示范。示范可反复比较、恢复原设置。图表和音频均由实际参数重新计算。各场景独立，互不串联，链路图表示教学测点。仿真不等于真实 QACT。挑战完全可选，进度与实训分开保存，3.0 存档不受影响。最近 120 条日志保存在当前浏览器，移动文件或清理数据可能丢失，请导出。<p>Windows 下双击 HTML 用 Edge 或 Chrome 打开。请先降低系统音量。A 默认是故障初始输出，参数示范时是示范起点，B 是当前输出。试听统一乘 0.65，导出 B 保留实际电平。第 5 关从 3.6 秒开始试听，导出仍为全段。</p>
 <h3>原理与出处</h3>中文教材来自《中国国标 AECS 音频调音：零基础到高级实战手册》。在19章教材查第 2、5、8、17 章可了解标准、测试仪器和平台。ACQUA 用于测量分析，QACT 用于对应平台标定。实际参数取决于芯片与版本。此处使用自编教学算法和原创英文合成语音（CMU Flite slt / rms），无背景音乐，不使用车辆或授权软件。16 kHz，固定噪声种子 45314，复测从同一 PCM 和零状态开始。
 <h3>游戏设计参考 · 点击外链需联网</h3>
@@ -1385,4 +1385,179 @@ function showPair(i,side){
 enter(1)
 
 
-</script></html>
+</script>
+<style id="teachingPenStyle">
+.tp-toggle{border:1px solid #ffc46b!important;color:#ffc46b!important;white-space:nowrap}
+.tp-toggle[aria-pressed="true"]{background:#4c3d26!important;color:#ffedb2!important}
+.tp-sheet{position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483630;pointer-events:none;overflow:hidden;touch-action:auto}
+.tp-sheet.tp-drawing{pointer-events:auto;touch-action:none;cursor:crosshair}
+.tp-tools{position:fixed;z-index:2147483631;max-width:calc(100vw - 24px);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:5px;padding:8px;background:#10243af7;border:1px solid #ffc46b;border-radius:13px;box-shadow:0 4px 18px #000b;font-size:12px;line-height:1.25;touch-action:auto}
+.tp-tools button,.tp-tools select{font-size:12px;line-height:1.2;padding:6px 8px;border-radius:7px;white-space:nowrap;box-shadow:none;transform:none!important}
+.tp-tools button[aria-pressed="true"]{color:#061e2a;background:#56f4c6;border-color:#56f4c6}
+.tp-tools .tp-swatch{width:24px;height:27px;min-width:24px;padding:0;border:2px solid #9cb0c8}
+.tp-tools .tp-swatch[aria-pressed="true"]{outline:2px solid #fff;outline-offset:2px}
+.tp-tools input.tp-textinput{flex:0 1 220px;width:min(220px,100%)!important;max-width:100%;min-width:95px;padding:5px 7px;border:1px solid #506981;border-radius:7px;background:#081423;color:#fff;font-size:13px;line-height:1.2}.tp-note{font-size:11px;color:#ffc46b;white-space:nowrap}
+.tp-tools select{max-width:70px}
+@media(max-width:600px){.tp-tools{gap:4px;padding:6px;font-size:11px}.tp-tools button,.tp-tools select{padding:5px 6px;font-size:11px}.tp-note{display:none}}
+</style>
+<script id="teachingPenScript">
+(()=> {
+  'use strict';
+  const NS='http://www.w3.org/2000/svg';
+  const mk=(tag,attrs={})=>{const n=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>{if(k==='text')n.textContent=v;else n.setAttribute(k,v)});return n};
+  const svg=(tag,attrs={})=>{const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));return n};
+  const states=new Map();let active=null;
+  const toolNames={pen:'画笔',arrow:'箭头',line:'直线',circle:'圈画',highlight:'高亮',text:'文字',pointer:'指针'};
+  const colors={'红':'#ff4545','黄':'#ffd940','绿':'#43ff97','蓝':'#57bcff','白':'#ffffff'};
+  let selectedTool='pen',selectedColor=colors.红,selectedWidth=4;
+  const getVisible=()=>[...document.querySelectorAll('dialog[open]')].at(-1)||document.body;
+  function place(st){
+    const m=st.root===document.body?{left:0,right:innerWidth,bottom:innerHeight,top:0}:st.root.getBoundingClientRect();
+    const margin=10;const w=Math.max(100,Math.min(innerWidth-2*margin,m.right-m.left-2*margin));
+    st.toolbar.style.maxWidth=w+'px';
+    st.toolbar.style.left=Math.max(m.left+margin,margin)+'px';
+    st.toolbar.style.bottom=Math.max(margin,innerHeight-m.bottom+margin)+'px';
+  }
+  function controls(st){
+    for(const [key,b] of Object.entries(st.toolButtons))b.setAttribute('aria-pressed',String(key===selectedTool));
+    for(const [key,b] of Object.entries(st.colorButtons))b.setAttribute('aria-pressed',String(key===selectedColor));
+    st.width.value=String(selectedWidth);
+    st.textInput.hidden=selectedTool!=='text';
+    st.sheet.classList.toggle('tp-drawing',st.enabled&&selectedTool!=='pointer');
+    st.undo.disabled=st.marks.length===0;
+    st.clear.disabled=st.marks.length===0;
+    st.toggle.setAttribute('aria-pressed',String(st.enabled));
+    st.toggle.textContent=st.enabled?'✎ 关闭教学画笔':'✎ 教学画笔';
+  }
+  function setEnabled(st,on){
+    if(!on)finish(st,false);
+    st.enabled=on;st.toolbar.hidden=!on;st.sheet.classList.toggle('tp-drawing',on&&selectedTool!=='pointer');
+    if(on){active=st;place(st);}
+    else if(active===st)active=null;
+    controls(st);
+  }
+  function finish(st,save=true){
+    if(!st.current)return;
+    const {node,pointer,start,end}=st.current;
+    st.current=null;
+    try{if(st.sheet.hasPointerCapture(pointer))st.sheet.releasePointerCapture(pointer)}catch{}
+    if(save){st.marks.push(node);controls(st);}else node.remove();
+  }
+  function clear(st,reason){
+    finish(st,false);st.marks.forEach(n=>n.remove());st.marks=[];controls(st);
+    if(reason){st.note.textContent=reason;clearTimeout(st.feedbackTimer);st.feedbackTimer=setTimeout(()=>st.note.textContent='Esc 退出 · 指针可操作原界面',2200)}
+  }
+  function setup(root,anchor){
+    if(states.has(root))return states.get(root);
+    const st={root,enabled:false,marks:[],current:null,toolButtons:{},colorButtons:{}};
+    st.toggle=mk('button',{type:'button',class:'tp-toggle',text:'✎ 教学画笔','aria-label':'教学画笔','aria-pressed':'false',title:'开启课堂标注'});
+    anchor.append(st.toggle);
+    st.sheet=svg('svg',{class:'tp-sheet','aria-label':'教学标注画布','aria-hidden':'true'});
+    st.toolbar=mk('div',{class:'tp-tools',role:'toolbar','aria-label':'教学画笔工具',hidden:''});
+    const add=(label,fn,attrs={})=>{const b=mk('button',{type:'button',text:label,...attrs});b.addEventListener('click',fn);st.toolbar.append(b);return b};
+    for(const [key,label] of Object.entries(toolNames))st.toolButtons[key]=add(label,()=>{selectedTool=key;controls(st);if(key==='text')st.textInput.focus()},{'aria-pressed':'false','aria-label':label});
+    st.textInput=mk('input',{type:'text',class:'tp-textinput',maxlength:'120','aria-label':'输入教学文字',placeholder:'输入文字，再点画面放置',hidden:''});
+    st.toolbar.append(st.textInput);
+    for(const [label,value] of Object.entries(colors)){
+      const b=add('',()=>{selectedColor=value;controls(st)},{class:'tp-swatch','aria-label':label+'色',title:label+'色','aria-pressed':'false'});
+      b.style.background=value;st.colorButtons[value]=b;
+    }
+    st.width=mk('select',{'aria-label':'画笔粗细',title:'画笔粗细'});
+    [2,4,7,12].forEach(v=>st.width.append(mk('option',{value:String(v),text:v+'px'})));
+    st.width.addEventListener('change',()=>{selectedWidth=Number(st.width.value);controls(st)});st.toolbar.append(st.width);
+    st.undo=add('撤销',()=>{const n=st.marks.pop();if(n)n.remove();controls(st)},{'aria-label':'撤销标注'});
+    st.clear=add('清空',()=>clear(st),{'aria-label':'清空标注'});
+    add('关闭',()=>setEnabled(st,false),{'aria-label':'关闭教学画笔'});
+    st.note=mk('span',{class:'tp-note',role:'status',text:'Esc 退出 · 指针可操作原界面'});st.toolbar.append(st.note);
+    root.append(st.sheet,st.toolbar);
+    st.toggle.onclick=()=>setEnabled(st,!st.enabled);
+    st.sheet.addEventListener('pointerdown',e=>{
+      if(!st.enabled||selectedTool==='pointer'||e.button!==0||st.current)return;
+      e.preventDefault();e.stopPropagation();
+      const p=[e.clientX,e.clientY],kind=selectedTool,color=selectedColor,width=selectedWidth;
+      if(kind==='text'){
+        const val=st.textInput.value.trim();
+        if(!val){st.note.textContent='先输入要标注的文字，再点画面';st.textInput.focus();return}
+        const node=svg('g',{'data-teaching-mark':'text'});
+        const size=Math.max(17,14+width*1.8);
+        const line=svg('text',{x:p[0],y:p[1],fill:color,stroke:'#081423','stroke-width':3,'stroke-linejoin':'round','paint-order':'stroke fill','font-size':size,'font-weight':700,'font-family':'Microsoft YaHei, Noto Sans CJK SC, sans-serif','dominant-baseline':'hanging'});
+        line.textContent=val;node.append(line);st.sheet.append(node);
+        // Keep note visible inside viewport or current dialog.
+        const bounds=st.root===document.body?{left:0,right:innerWidth,top:0,bottom:innerHeight}:st.root.getBoundingClientRect();
+        const measured=line.getBBox();const available=Math.max(30,bounds.right-bounds.left-16);
+        if(measured.width>available)attrs(line,{textLength:available,lengthAdjust:'spacingAndGlyphs'});
+        const width2=Math.min(measured.width,available);
+        attrs(line,{x:Math.max(bounds.left+8,Math.min(p[0],bounds.right-width2-8)),y:Math.max(bounds.top+8,Math.min(p[1],bounds.bottom-size-8))});
+        st.marks.push(node);controls(st);return;
+      }
+      const node=svg('g',{fill:'none',stroke:color,'stroke-width':kind==='highlight'?Math.max(14,width*3):width,'stroke-linecap':'round','stroke-linejoin':'round',opacity:kind==='highlight'?'.35':'1'});
+      const shape=svg(kind==='circle'?'ellipse':kind==='line'?'line':'path');
+      node.append(shape);st.sheet.append(node);
+      st.current={node,shape,kind,width,start:p,end:p,points:[p],pointer:e.pointerId};
+      st.sheet.setPointerCapture(e.pointerId);render(st.current);
+    });
+    st.sheet.addEventListener('pointermove',e=>{
+      const c=st.current;if(!c||e.pointerId!==c.pointer)return;e.preventDefault();e.stopPropagation();
+      const sample=e.getCoalescedEvents?.()||[];for(const t of (sample.length?sample:[e])){c.end=[t.clientX,t.clientY];if(c.kind==='pen'||c.kind==='highlight')c.points.push(c.end)}
+      render(c);
+    });
+    st.sheet.addEventListener('pointerup',e=>{
+      const c=st.current;if(!c||e.pointerId!==c.pointer)return;e.preventDefault();e.stopPropagation();
+      c.end=[e.clientX,e.clientY];if(c.kind==='pen'||c.kind==='highlight')c.points.push(c.end);render(c);finish(st,true);
+    });
+    st.sheet.addEventListener('pointercancel',()=>finish(st,false));
+    st.sheet.addEventListener('lostpointercapture',()=>finish(st,false));
+    // Prevent overlay-created synthetic clicks from reaching controls below.
+    st.sheet.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
+    st.toolbar.addEventListener('click',e=>e.stopPropagation());
+    controls(st);states.set(root,st);return st;
+  }
+  function attrs(n,o){Object.entries(o).forEach(([k,v])=>n.setAttribute(k,String(v)))}
+  function render(c){
+    const [x,y]=c.start,[u,v]=c.end;
+    if(c.kind==='line')attrs(c.shape,{x1:x,y1:y,x2:u,y2:v});
+    else if(c.kind==='circle')attrs(c.shape,{cx:(u+x)/2,cy:(v+y)/2,rx:Math.max(1,Math.abs(u-x)/2),ry:Math.max(1,Math.abs(v-y)/2)});
+    else if(c.kind==='arrow'){
+      const a=Math.atan2(v-y,u-x),len=Math.hypot(u-x,v-y),h=Math.min(14+c.width*2,len*.48);
+      const x1=u-h*Math.cos(a-.48),y1=v-h*Math.sin(a-.48),x2=u-h*Math.cos(a+.48),y2=v-h*Math.sin(a+.48);
+      attrs(c.shape,{d:`M${x} ${y}L${u} ${v}M${x1} ${y1}L${u} ${v}L${x2} ${y2}`});
+    }else{
+      const q=c.points.map(p=>p.join(' '));attrs(c.shape,{d:'M'+q[0]+'L'+(q.length>1?q.slice(1).join('L'):(x+.02)+' '+y)});
+    }
+  }
+  const header=document.querySelector('header > .row:last-child');
+  const main=setup(document.body,header);
+  for(const dialog of document.querySelectorAll('dialog')){
+    const target=dialog.querySelector('#bar .row,.between')||dialog;
+    setup(dialog,target);
+    new MutationObserver(()=>{
+      const st=states.get(dialog);
+      if(!dialog.open){setEnabled(st,false);clear(st);}
+      else if(active&&active!==st)setEnabled(active,false);
+    }).observe(dialog,{attributes:true,attributeFilter:['open']});
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      const st=states.get(getVisible());
+      if(st?.enabled){e.preventDefault();e.stopImmediatePropagation();setEnabled(st,false)}
+    }
+  },true);
+  // Viewport annotations must never silently drift onto unrelated content.
+  // Normal page/dialog scrolling or resizing clears them; pointer mode permits scrolling and clicks.
+  window.addEventListener('scroll',e=>{
+    for(const st of states.values()){
+      const relevant=st.root===document.body?e.target===document||e.target===document.documentElement||e.target===document.body:st.root.contains(e.target);
+      if(relevant&&st.marks.length)clear(st,'页面已滚动，旧标注已清空');
+      if(st.enabled)place(st);
+    }
+  },true);
+  window.addEventListener('resize',()=>{for(const st of states.values()){if(st.marks.length)clear(st,'画面尺寸变化，旧标注已清空');if(st.enabled)place(st)}});
+  // Clear old ink when changing modules or textbook chapters even when no scroll occurred.
+  const watch=new MutationObserver(records=>{
+    if(records.some(r=>!r.target.closest?.('.tp-tools,.tp-sheet,.tp-toggle'))&&main.marks.length)clear(main,'场景已更换，旧标注已清空');
+  });
+  const title=document.querySelector('#title');if(title)watch.observe(title,{childList:true,subtree:true,characterData:true});
+  const body=document.querySelector('#bodyText');if(body)new MutationObserver(()=>{const st=states.get(document.querySelector('#reader'));if(st?.marks.length)clear(st,'章节更换，旧标注已清空')}).observe(body,{childList:true});
+})();
+</script>
+</html>
